@@ -19,9 +19,10 @@ public class Main
             System.out.println("Welcome to the NBA Player and Stats Explorer");
             //System.out.println("Enter one of the following number choices");
             System.out.println("1 : Search For Player");
-            System.out.println("2 : Compare Two players In Same Season");
+            System.out.println("2 : Compare Two Players In Same Season");
             System.out.println("3 : Compare Two Players Across Season");
-            System.out.println("4 : Exit");
+            System.out.println("4 : Display League Leaders");
+            System.out.println("5 : Exit");
             System.out.print("Enter Your Choice: ");
 
             String choice = sc.nextLine();
@@ -101,12 +102,43 @@ public class Main
                     break;
 
                 case "4":
+                    System.out.println("You Selected Choice 4 : League Leaders\n");
+
+                    StatsManager leaderManager = selectSeason(sc, manager, manager2);
+                    if(leaderManager == null)
+                    {
+                        break;
+                    }
+
+                    System.out.println("Select Statistic");
+                    System.out.println("1: Points Per Game");
+                    System.out.println("2: Assists Per Game");
+                    System.out.println("3: Rebounds Per Game");
+                    System.out.println("4: Steals Per Game");
+                    System.out.println("5: Blocks Per Game\n");
+
+                    System.out.print("Enter Your Choice: ");
+                    String statChoice = sc.nextLine().trim();
+                    //System.out.println("Selected Statistic: " + statChoice);
+
+                    if(statChoice.equals("1") || statChoice.equals("2") || statChoice.equals("3") || statChoice.equals("4") || statChoice.equals("5"))
+                    {
+                        leaderManager.displayLeagueLeaders(statChoice);
+                    }
+                    else
+                    {
+                        System.out.println("Invalid Stat Choice");
+                    }
+                    break;
+
+                case "5":
                     System.out.println("Thank you for using the NBA Player and Stats Explorer");
                     running = false;
                     break;
 
+
                 default:
-                    System.out.println("Invalid Choice...Please Enter 1, 2, 3, or 4");
+                    System.out.println("Invalid Choice...Please Enter 1, 2, 3, 4, or 5");
 
             }
             System.out.println();

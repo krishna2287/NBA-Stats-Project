@@ -138,4 +138,61 @@ public class StatsManager
 
 
     }
+
+    public double getStatValue(Player player, String statChoice)
+    {
+        switch(statChoice)
+        {
+            case "1":
+                return player.getPointsPerGame();
+
+            case "2":
+                return player.getAssistsPerGame();
+
+            case "3":
+                return player.getReboundsPerGame();
+
+            case "4":
+                return player.getStealsPerGame();
+
+            case "5":
+                return player.getBlocksPerGame();
+
+            default:
+                return -1;
+        }
+    }
+
+    public void displayLeagueLeaders(String statChoice)
+    {
+        Player[] sortedPlayers = new Player[playerCount];
+
+        for(int i = 0; i < playerCount; i++)
+        {
+            sortedPlayers[i] = players[i];
+        }
+
+        for(int i = 0; i < playerCount - 1; i++)
+        {
+            for(int j = i + 1; j < playerCount; j++)
+            {
+                if(getStatValue(sortedPlayers[j], statChoice) > getStatValue(sortedPlayers[i], statChoice))
+                {
+                    Player temp = sortedPlayers[i];
+                    sortedPlayers[i] = sortedPlayers[j];
+                    sortedPlayers[j] = temp;
+                }
+            }
+        }
+
+        System.out.println(String.format("%-10s %-25s %-10s %-10s", "Rank", "Player", "Team", "Value"));
+        System.out.println("-------------------------------------------------------");
+
+        for(int i = 0; i < 10; i++)
+        {
+            System.out.println(String.format("%-10s %-25s %-10s %-10.1f", i + 1,
+                    sortedPlayers[i].getName(), sortedPlayers[i].getTeam(),
+                    getStatValue(sortedPlayers[i], statChoice)));
+        }
+    }
 }
