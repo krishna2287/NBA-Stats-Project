@@ -8,7 +8,6 @@ public class Main
 
         manager.loadPlayers("data/2024-25-player-season-totals.csv");
 
-
         Scanner sc = new Scanner (System.in);
 
         boolean running = true;
@@ -45,6 +44,22 @@ public class Main
 
                 case "2":
                     System.out.println("You selected choice 2 : Player Comparison");
+                    System.out.println("Enter First Player Name: ");
+                    String firstPlayer = sc.nextLine().trim();
+                    System.out.println("Enter Second Player Name");
+                    String secondPlayer = sc.nextLine().trim();
+
+                    Player player1 = manager.searchPlayer(firstPlayer);
+                    Player player2 = manager.searchPlayer(secondPlayer);
+
+                    if(player1 != null && player2 != null)
+                    {
+                        manager.comparePlayers(player1, player2);
+                    }
+                    else
+                    {
+                        System.out.println("Either one or both players could not be found");
+                    }
                     break;
 
                 case "3":

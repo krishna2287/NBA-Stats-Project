@@ -102,4 +102,40 @@ public class StatsManager
 
 
     }
+
+    public void comparePlayers(Player player1, Player player2)
+    {
+        System.out.println(String.format("%-25s %-25s %-25s", "Statistic", player1.getName(), player2.getName()));
+        System.out.println("-----------------------------------------------------------------");
+
+        System.out.println(String.format("%-25s %-25s %-25s", "Team", player1.getTeam(), player2.getTeam()));
+        System.out.println(String.format("%-25s %-25d %-25d", "Age", player1.getAge(), player2.getAge()));
+
+        System.out.println(String.format("%-25s %-25s %-25s", "Season", player1.getSeason(), player2.getSeason()));
+        System.out.println(String.format("%-25s %-25s %-25s", "Position", player1.getPosition(), player2.getPosition()));
+        System.out.println(String.format("%-25s %-25d %-25d", "Games Played", player1.getGamesPlayed(), player2.getGamesPlayed()));
+
+        System.out.println(String.format("%-25s %-25.1f %-25.1f", "Points Per Game", player1.getPointsPerGame(), player2.getPointsPerGame()));
+        System.out.println(String.format("%-25s %-25.1f %-25.1f", "Assists Per Game", player1.getAssistsPerGame(), player2.getAssistsPerGame()));
+        System.out.println(String.format("%-25s %-25.1f %-25.1f", "Rebounds Per Game", player1.getReboundsPerGame(), player2.getReboundsPerGame()));
+        System.out.println(String.format("%-25s %-25.1f %-25.1f", "Steals Per Game", player1.getStealsPerGame(), player2.getStealsPerGame()));
+        System.out.println(String.format("%-25s %-25.1f %-25.1f", "Blocks Per Game", player1.getBlocksPerGame(), player2.getBlocksPerGame()));
+        System.out.println(String.format("%-25s %-25.1f %-25.1f", "Turnovers Per Game", player1.getTurnoversPerGame(), player2.getTurnoversPerGame()));
+
+
+        System.out.println(String.format("%-25s %-25s %-25s", "Field Goal Percentage",
+                String.format("%.1f%%", player1.getFieldGoalPercentage() * 100),
+                String.format("%.1f%%", player2.getFieldGoalPercentage() * 100)));
+
+        System.out.println(String.format("%-25s %-25s %-25s", "Three Point Percentage",
+                String.format("%.1f%%", player1.getThreePointPercentage() * 100),
+                String.format("%.1f%%", player2.getThreePointPercentage() * 100)));
+
+        System.out.println(String.format("%-25s %-25s %-25s", "Free Throw Percentage",
+                String.format("%.1f%%", player1.getFreeThrowPercentage() * 100),
+                String.format("%.1f%%", player2.getFreeThrowPercentage() * 100)));
+
+
+
+    }
 }
