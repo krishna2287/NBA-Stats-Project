@@ -67,4 +67,39 @@ public class StatsManager
             System.out.println("Invalid numerical data");
         }
     }
+
+    public Player searchPlayer(String name)
+    {
+        for(int i = 0; i < playerCount; i++)
+        {
+            if(players[i].getName().equalsIgnoreCase(name))
+            {
+                return players[i];
+            }
+        }
+
+        return null;
+    }
+
+    public void displayPlayerStats(Player player)
+    {
+        System.out.println("Player: " + player.getName());
+        System.out.println("Season: " + player.getSeason());
+        System.out.println("Team: " + player.getTeam());
+        System.out.println("Position: " + player.getPosition());
+        System.out.println("Age: " + player.getAge());
+        System.out.println("Games Played: " + player.getGamesPlayed());
+        System.out.println(String.format("Points Per Game: %.1f", player.getPointsPerGame()));
+        System.out.println(String.format("Assists Per Game: %.1f", player.getAssistsPerGame()));
+        System.out.println(String.format("Rebounds Per Game: %.1f", player.getReboundsPerGame()));
+        System.out.println(String.format("Steals Per Game: %.1f", player.getStealsPerGame()));
+        System.out.println(String.format("Blocks Per Game: %.1f", player.getBlocksPerGame()));
+        System.out.println(String.format("Turnovers Per Game: %.1f", player.getTurnoversPerGame()));
+
+        System.out.println(String.format("Field Goal Percentage: %.1f%%", player.getFieldGoalPercentage() * 100));
+        System.out.println(String.format("Three Point Percentage: %.1f%%", player.getThreePointPercentage() * 100));
+        System.out.println(String.format("Free Throw Percentage: %.1f%%", player.getFreeThrowPercentage() * 100));
+
+
+    }
 }

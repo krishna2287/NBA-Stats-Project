@@ -8,12 +8,12 @@ public class Main
 
         manager.loadPlayers("data/2024-25-player-season-totals.csv");
 
+
         Scanner sc = new Scanner (System.in);
 
         boolean running = true;
         while (running)
         {
-
             System.out.println("---------------------");
             System.out.println("Welcome to the NBA Player and Stats Explorer");
             //System.out.println("Enter one of the following number choices");
@@ -29,6 +29,18 @@ public class Main
             {
                 case "1":
                     System.out.println("You selected choice 1 : Player Search");
+                    System.out.println("Enter Player Name: ");
+                    String name = sc.nextLine().trim();
+                    Player player = manager.searchPlayer(name);
+
+                    if(player != null)
+                    {
+                        manager.displayPlayerStats(player);
+                    }
+                    else
+                    {
+                        System.out.println("Try again, Player not found");
+                    }
                     break;
 
                 case "2":
@@ -45,7 +57,6 @@ public class Main
 
             }
             System.out.println();
-
         }
     }
 }
