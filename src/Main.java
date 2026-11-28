@@ -19,7 +19,7 @@ public class Main
             System.out.println("Welcome to the NBA Player and Stats Explorer");
             //System.out.println("Enter one of the following number choices");
             System.out.println("1 : Search For Player");
-            System.out.println("2 : Compare Two players");
+            System.out.println("2 : Compare Two players In Same Season");
             System.out.println("3 : Compare Two Players Across Season");
             System.out.println("4 : Exit");
             System.out.print("Enter Your Choice: ");
@@ -30,14 +30,20 @@ public class Main
             switch (choice)
             {
                 case "1":
-                    System.out.println("You selected choice 1 : Player Search");
+                    System.out.println("You selected choice 1 : Player Search\n");
+                    StatsManager selectedManager = selectSeason(sc, manager, manager2);
+
+                    if(selectedManager == null)
+                    {
+                        break;
+                    }
                     System.out.println("Enter Player Name: ");
                     String name = sc.nextLine().trim();
-                    Player player = manager.searchPlayer(name);
+                    Player player = selectedManager.searchPlayer(name);
 
                     if(player != null)
                     {
-                        manager.displayPlayerStats(player);
+                        selectedManager.displayPlayerStats(player);
                     }
                     else
                     {
@@ -46,18 +52,25 @@ public class Main
                     break;
 
                 case "2":
-                    System.out.println("You selected choice 2 : Player Comparison");
+                    System.out.println("You selected choice 2 : Player Comparison In Same Season\n");
+
+                    StatsManager comparisonManager = selectSeason(sc, manager, manager2);
+                    if(comparisonManager == null)
+                    {
+                        break;
+                    }
+
                     System.out.println("Enter First Player Name: ");
                     String firstPlayer = sc.nextLine().trim();
                     System.out.println("Enter Second Player Name");
                     String secondPlayer = sc.nextLine().trim();
 
-                    Player player1 = manager.searchPlayer(firstPlayer);
-                    Player player2 = manager.searchPlayer(secondPlayer);
+                    Player player1 = comparisonManager.searchPlayer(firstPlayer);
+                    Player player2 = comparisonManager.searchPlayer(secondPlayer);
 
                     if(player1 != null && player2 != null)
                     {
-                        manager.comparePlayers(player1, player2);
+                        comparisonManager.comparePlayers(player1, player2);
                     }
                     else
                     {
@@ -66,7 +79,7 @@ public class Main
                     break;
 
                 case "3":
-                    System.out.println("You selected choice 3 : Player Comparison Across Season");
+                    System.out.println("You selected choice 3 : Player Comparison Across Different Seasons\n");
 
                     System.out.println("Enter Player Name for 2024 - 2025: ");
                     String firstSeasonPlayer = sc.nextLine().trim();
@@ -83,7 +96,7 @@ public class Main
                     }
                     else
                     {
-                        System.out.println("Player could not be found in both seasons");
+                        System.out.println("One or both players could not be found in both seasons");
                     }
                     break;
 
@@ -97,6 +110,28 @@ public class Main
 
             }
             System.out.println();
+        }
+    }
+    public static StatsManager selectSeason(Scanner sc, StatsManager manager, StatsManager manager2)
+    {
+        System.out.println("Select Season:");
+        System.out.println("1: 2024 - 2025");
+        System.out.println("2: 2025 - 2026");
+        System.out.println("Enter Your Choice, 1 or 2: ");
+        String seasonChoice = sc.nextLine().trim();
+
+        if(seasonChoice.equals("1"))
+        {
+            return manager;
+        }
+        else if(seasonChoice.equals("2"))
+        {
+            return manager2;
+        }
+        else
+        {
+            System.out.println("Invalid Season Choice");
+            return null;
         }
     }
 }
