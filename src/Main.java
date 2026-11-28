@@ -1,3 +1,5 @@
+import java.util.*;
+
 public class Main
 {
     public static void main(String[] args)
@@ -5,5 +7,45 @@ public class Main
         StatsManager manager = new StatsManager();
 
         manager.loadPlayers("data/2024-25-player-season-totals.csv");
+
+        Scanner sc = new Scanner (System.in);
+
+        boolean running = true;
+        while (running)
+        {
+
+            System.out.println("---------------------");
+            System.out.println("Welcome to the NBA Player and Stats Explorer");
+            //System.out.println("Enter one of the following number choices");
+            System.out.println("1 : Search for Player");
+            System.out.println("2 : Compare two players");
+            System.out.println("3 : Exit");
+            System.out.print("Enter Your Choice: ");
+
+            String choice = sc.nextLine();
+            //System.out.println("You chose: " + choice);
+
+            switch (choice)
+            {
+                case "1":
+                    System.out.println("You selected choice 1 : Player Search");
+                    break;
+
+                case "2":
+                    System.out.println("You selected choice 2 : Player Comparison");
+                    break;
+
+                case "3":
+                    System.out.println("Thank you for using the NBA Player and Stats Explorer");
+                    running = false;
+                    break;
+
+                default:
+                    System.out.println("Invalid Choice...Please Enter 1, 2, or 3");
+
+            }
+            System.out.println();
+
+        }
     }
 }
