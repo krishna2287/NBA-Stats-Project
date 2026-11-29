@@ -1,5 +1,11 @@
+/*
+This class stores a players information and statistics for a specific NBA season.
+It also provides the getter methods and calculates per game statistics for specific stats.
+ */
+
 public class Player
 {
+    //Creates all the instance data that is required for each statistic
     private String season;
     private String name;
     private String team;
@@ -18,6 +24,7 @@ public class Player
     private double reboundsPerGame;
     private double assistsPerGame;
 
+    //Initializes a player using the information from the CSV dataset
     public Player(String season, String name, String team, String position,
     int age, int gamesPlayed, int steals, int blocks, int turnovers,
     double fieldGoalPercentage, double threePointPercentage, double freeThrowPercentage,
@@ -40,6 +47,7 @@ public class Player
         this.assistsPerGame = assistsPerGame;
     }
 
+    //getter methods for all the statistics that do not require per game conversions
     public int getSteals() {
         return steals;
     }
@@ -100,19 +108,33 @@ public class Player
         return assistsPerGame;
     }
 
+    //The remaining functions convert season totals into per game averages using the number of games played.
+    //Function returns 0 if no games were played to avoid potential division by zero.
     public double getStealsPerGame()
     {
+        if(gamesPlayed == 0)
+        {
+            return 0;
+        }
         return (double) steals / gamesPlayed;
     }
 
     public double getBlocksPerGame()
     {
+        if(gamesPlayed == 0)
+        {
+            return 0;
+        }
         return (double) blocks / gamesPlayed;
     }
 
     public double getTurnoversPerGame()
     {
-        return (double)turnovers / gamesPlayed;
+        if(gamesPlayed == 0)
+        {
+            return 0;
+        }
+        return (double) turnovers / gamesPlayed;
     }
 
 }
