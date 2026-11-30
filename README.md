@@ -225,6 +225,7 @@ Rank       Player                    Team       Value
 - [x] Record project demo video.
 
 ## Demo
+[Watch the NBA Stats Project Video Walkthrough](https://www.youtube.com/watch?v=Uxp48YIgqyc)
 
 
 
