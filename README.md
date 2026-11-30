@@ -50,8 +50,10 @@ After finishing the components of the MVP, I also implemented two additional fea
 
 ### Prerequisites
 - Git
-- JDK
+- Java Development Kit (JDK)...should be installed and added to the system PATH
 - IntelliJ
+
+Verify that Java is correct by running `java -version` and `javac -version` in terminal.
 
 ### Step 1: Clone Repository
 
