@@ -1,4 +1,4 @@
-# Project Name : NBA-Stats-Project
+# Project Name : NBA-Stats-Central
 A Java terminal based project that allows users to search for NBA players, compare player statistics within and across seasons, and view league leaders from the 2024 - 25 and 2025 - 26 NBA seasons.
 
 ## The Problem
