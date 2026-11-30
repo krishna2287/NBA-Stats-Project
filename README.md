@@ -28,6 +28,9 @@ After finishing the components of the MVP, I also implemented two additional fea
 - The application validates user input and also displays error messages when invalid choices are entered or players cannot be found.
 - After each operation, the application returns to the main menu until the user chooses to exit
 
+### System Diagram
+![System Diagram](docs/sys_diagram.png)
+
 ## Tech Stack
 - **Language:** Java
 - **Libraries:** 
